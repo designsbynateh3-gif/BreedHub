@@ -1,0 +1,27 @@
+{
+  "name": "breedhub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BreedHub — the unified dog breeding marketplace, social network, and breeding platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @breedhub/web",
+    "build": "npm run build -w @breedhub/web",
+    "start": "npm run start -w @breedhub/web",
+    "lint": "npm run lint -w @breedhub/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "web": "npm run dev -w @breedhub/web",
+    "mobile": "npm run start -w @breedhub/mobile",
+    "migrate": "supabase db push",
+    "studio": "supabase studio"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {
+    "postcss": "^8.5.23"
+  }
+}

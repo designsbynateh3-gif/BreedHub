@@ -1,0 +1,47 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "breedhub",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-03-01",
+  // The Next.js API routes declare `runtime = "nodejs"` (Stripe, Supabase
+  // service role, webhook signature verification), so the Node.js polyfills
+  // must be enabled.
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  // Keep the workers.dev origin live. It is the fallback every already-published
+  // build calls (the APKs carry the origin they were compiled with), and Wrangler
+  // disables it by default as soon as a custom domain is present — which would
+  // have silently cut off every installed app the moment the domain was added.
+  "workers_dev": true,
+  // Canonical production domains. The apex serves the application; `www` is
+  // bound too and 308-redirects to the apex (see apps/web/src/middleware.ts)
+  // because the session cookie is host-scoped and would otherwise split a
+  // signed-in user across two origins. The workers.dev subdomain stays enabled
+  // as a fallback so already-installed builds keep working.
+  "routes": [
+    { "pattern": "breedhub.cc", "custom_domain": true },
+    { "pattern": "www.breedhub.cc", "custom_domain": true }
+  ],
+  // Public configuration. These are safe to store in plain text because they
+  // are already shipped to every browser. Secrets (Supabase service role,
+  // Stripe secret keys, webhook secret) are pushed separately with
+  // `wrangler secret put` — see scripts/deploy-web.sh.
+  //
+  // The two `placeholder-` values are overwritten by that script on every
+  // deploy, which passes the real values from apps/web/.env.local via `--var`.
+  // There is deliberately no NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY here: BreedHub
+  // uses Stripe-hosted Checkout (the session is created server-side), so no
+  // publishable key is referenced anywhere in the client and a placeholder
+  // would only ship a value that points at Stripe for no reason.
+  "vars": {
+    "NEXT_PUBLIC_SUPABASE_URL": "https://fddgdschkmwvkmofqjnq.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "placeholder-set-by-deploy-script",
+    "NEXT_PUBLIC_APP_URL": "placeholder-set-by-deploy-script"
+  }
+}

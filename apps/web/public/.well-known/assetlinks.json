@@ -1,0 +1,42 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.breedhub.buyer",
+      "sha256_cert_fingerprints": [
+        "A0:D4:47:C6:25:2B:96:93:B3:12:13:01:EE:79:FA:2F:C3:BB:B8:AD:0F:29:35:BC:08:79:81:37:45:D0:39:A5"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.breedhub.breeder",
+      "sha256_cert_fingerprints": [
+        "A0:D4:47:C6:25:2B:96:93:B3:12:13:01:EE:79:FA:2F:C3:BB:B8:AD:0F:29:35:BC:08:79:81:37:45:D0:39:A5"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.breedhub.ambassador",
+      "sha256_cert_fingerprints": [
+        "A0:D4:47:C6:25:2B:96:93:B3:12:13:01:EE:79:FA:2F:C3:BB:B8:AD:0F:29:35:BC:08:79:81:37:45:D0:39:A5"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.breedhub.admin",
+      "sha256_cert_fingerprints": [
+        "A0:D4:47:C6:25:2B:96:93:B3:12:13:01:EE:79:FA:2F:C3:BB:B8:AD:0F:29:35:BC:08:79:81:37:45:D0:39:A5"
+      ]
+    }
+  }
+]
